@@ -1,6 +1,6 @@
 {
   "source": "Máy chủ PT · doanphutien00-afk.github.io",
-  "updated": "2026-11-28 21:51:45",
+  "updated": "2026-11-28 15:45:55",
   "plugins": [
     {
       "id": "mai_viet",
@@ -151,6 +151,30 @@
       "tutorial_url": "",
       "icon": "",
       "size": 2077158,
+      "price": 79000,
+      "gated": true
+    },
+    {
+      "id": "pt_smartlight",
+      "name": "PT Smart Light",
+      "version": "1.8.5",
+      "date": "2026-11-28",
+      "file": "pt_smartlight-1.8.5.rbz",
+      "page": "",
+      "notes": "LED dây theo điểm\n\nBắt điểm tự do: bắt đầu mút, điểm giữa, giao điểm, điểm trên cạnh/mặt và các đường suy luận. Không còn bắt buộc các điểm nằm trên cùng một mặt phẳng, và điểm đầu tiên không cần click trúng mặt.\nGiữ Shift để khoá trục: khoá X, Y hoặc Z đi qua điểm vừa đặt. Trục được chọn theo hướng chuột lúc bạn nhấn Shift. Có đường trục nét đứt màu đỏ, xanh lá hoặc xanh dương (đỏ là X, xanh lá là Y, xanh dương là Z), thả Shift là hết khoá.\nHướng dải sáng: lấy theo mặt dưới điểm đầu nếu có. Nếu không, plugin tự tính từ các điểm đã đặt, hoặc quay về phía camera khi mới có 2 điểm.\nDòng hướng dẫn ở thanh trạng thái đã cập nhật theo cách dùng mới.",
+      "loader_file": "pt_smartlight.rb",
+      "folder": "pt_smartlight",
+      "description_vi": "rải nhanh đèn âm trần , tự động khoét đèn trần",
+      "description_en": "",
+      "min_sketchup_version": 2017,
+      "max_sketchup_version": 2027,
+      "requires_restart": true,
+      "type": "paid",
+      "sha256": "e60fb0b6d12beb536add74c7bd82792a56c495cfa2b28c04cbac8fa34d900819",
+      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_smartlight-1.8.5.rbz",
+      "tutorial_url": "",
+      "icon": "",
+      "size": 1023515,
       "price": 79000,
       "gated": true
     }

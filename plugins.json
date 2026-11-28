@@ -141,6 +141,26 @@
         "công cụ dựng tủ",
         "công cụ phục vụ dựng hình"
       ]
+    },
+    {
+      "id": "pt_smartlight",
+      "name": "PT Smart Light",
+      "category": "Nội thất",
+      "description": "rải nhanh đèn âm trần , tự động khoét đèn trần",
+      "icon": "icons/pt_smartlight.png?v=mx0l17r6",
+      "name_en": "PT Smart Light",
+      "description_en": "rải nhanh đèn âm trần , tự động khoét đèn trần",
+      "download": "pt-hub/goi/pt_smartlight-1.8.5.rbz",
+      "version": "1.8.5",
+      "date": "2026-11-28T15:45:55Z",
+      "size": 1023515,
+      "notes": "LED dây theo điểm\n\nBắt điểm tự do: bắt đầu mút, điểm giữa, giao điểm, điểm trên cạnh/mặt và các đường suy luận. Không còn bắt buộc các điểm nằm trên cùng một mặt phẳng, và điểm đầu tiên không cần click trúng mặt.\nGiữ Shift để khoá trục: khoá X, Y hoặc Z đi qua điểm vừa đặt. Trục được chọn theo hướng chuột lúc bạn nhấn Shift. Có đường trục nét đứt màu đỏ, xanh lá hoặc xanh dương (đỏ là X, xanh lá là Y, xanh dương là Z), thả Shift là hết khoá.\nHướng dải sáng: lấy theo mặt dưới điểm đầu nếu có. Nếu không, plugin tự tính từ các điểm đã đặt, hoặc quay về phía camera khi mới có 2 điểm.\nDòng hướng dẫn ở thanh trạng thái đã cập nhật theo cách dùng mới.",
+      "type": "paid",
+      "price": 79000,
+      "gated": true,
+      "features": [
+        "rải đèn âm trần , đèn led"
+      ]
     }
   ]
 }
