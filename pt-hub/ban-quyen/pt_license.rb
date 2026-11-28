@@ -10,7 +10,7 @@ require 'digest'
 require 'openssl'
 
 module PTLicense
-  GATE_VERSION = 2 unless defined?(GATE_VERSION)
+  GATE_VERSION = 3 unless defined?(GATE_VERSION)
   unless defined?(PUBLIC_KEY)
     PUBLIC_KEY = <<~PEM.freeze
       -----BEGIN PUBLIC KEY-----
@@ -110,8 +110,11 @@ module PTLicense
     { state: :none }
   end
 
+  # Có quyền dùng: đã kích hoạt; hoặc đang dùng thử nhưng tài khoản đang đăng nhập KHÔNG bị xác định là chưa mua.
   def ok?(product)
-    %i[licensed trial].include?(status(product)[:state])
+    st = status(product)[:state]
+    return true if st == :licensed
+    st == :trial && !(account && acct_mark(product) == 'unowned')
   end
 
   def buy_url(product)
@@ -156,7 +159,7 @@ module PTLicense
   end
 
   def allowed?(product)
-    %i[licensed trial].include?(status(product)[:state])
+    ok?(product)
   end
 
   # Hộp thông báo khi bấm nút lệnh mà chưa có quyền.

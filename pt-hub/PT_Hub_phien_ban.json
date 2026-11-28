@@ -63,11 +63,11 @@
     {
       "id": "pt_hub",
       "name": "PT Hub",
-      "version": "2.12.0",
+      "version": "2.12.1",
       "date": "2026-11-29",
-      "file": "pt_hub-2.12.0.rbz",
+      "file": "pt_hub-2.12.1.rbz",
       "page": "PT_Hub_v1.0_ghi_chu_ky_thuat.md",
-      "notes": "- Plugin có bản quyền: tài khoản đã mua thì hiện nút Cài đặt, chưa mua thì hiện nút Mua bản quyền (mở trang web)\n- Chỉ plugin đã mua mới hiện thông báo và nút cập nhật\n- Plugin đã cài nhưng tài khoản đang đăng nhập chưa mua: giữ nguyên icon trên thanh công cụ, bấm vào chỉ hiện thông báo chưa có bản quyền",
+      "notes": "- Rà soát bản quyền: tài khoản đăng nhập chưa mua thì mọi nút của plugin đó trên thanh công cụ/menu đều không chạy (kể cả khi máy còn dùng thử); không tự bật dùng thử cho tài khoản chưa mua\n- Nút giữ nguyên icon, bấm vào hiện thông báo \"Tài khoản này chưa có bản quyền + tên plugin\" kèm nút Mua bản quyền (cần mở lại SketchUp 1 lần sau khi cập nhật PT Hub)",
       "loader_file": "pt_hub.rb",
       "folder": "pt_hub",
       "description_vi": "Quản lý, cài đặt, cập nhật plugin PT; thanh công cụ tuỳ chỉnh; góp ý.",
@@ -76,10 +76,10 @@
       "max_sketchup_version": 2027,
       "requires_restart": true,
       "type": "free",
-      "sha256": "73fa5d10611627c68906635a7f3a02a76c7ce5b6302eebe37f80ba56d3bfdf0a",
-      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_hub-2.12.0.rbz",
+      "sha256": "0233ddf5bf970f4639e7ec8a677eb9c64c1e8a94cbe58828d4739e2461f06952",
+      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_hub-2.12.1.rbz",
       "tutorial_url": "https://doanphutien00-afk.github.io/pt-hub/",
-      "size": 229425,
+      "size": 230690,
       "price": 0
     },
     {
