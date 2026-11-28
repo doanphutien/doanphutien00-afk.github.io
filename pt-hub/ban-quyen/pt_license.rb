@@ -214,6 +214,7 @@ module PTLicenseCmdLock
       end
     end
     super(*args, &blk)
+    @pt_gate_product = prod if prod && blk
   end
 end
 if defined?(UI::Command) && !UI::Command.ancestors.include?(PTLicenseCmdLock)
