@@ -1,6 +1,6 @@
 {
   "source": "Máy chủ PT · doanphutien00-afk.github.io",
-  "updated": "2026-11-28 12:15:14",
+  "updated": "2026-11-28 21:51:45",
   "plugins": [
     {
       "id": "mai_viet",
@@ -133,9 +133,9 @@
     {
       "id": "pt_cabinet",
       "name": "PT Cabinet",
-      "version": "2.6.8",
+      "version": "2.6.12",
       "date": "2026-11-28",
-      "file": "pt_cabinet-2.6.8.rbz",
+      "file": "pt_cabinet-2.6.12.rbz",
       "page": "",
       "notes": "-tạo tủ nhanh\n-công cụ dựng tủ\n-công cụ phục vụ dựng hình",
       "loader_file": "pt_cabinet.rb",
@@ -146,11 +146,11 @@
       "max_sketchup_version": 2027,
       "requires_restart": true,
       "type": "paid",
-      "sha256": "7d7ca1bc88fa5568ce0026fa75a4f05b667c7aeb3283d2720daf1a620d9dadde",
-      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_cabinet-2.6.8.rbz",
+      "sha256": "3d36458ad44d28777748ec168722ef76b5edbaea851341b29c537e9d27dfef64",
+      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_cabinet-2.6.12.rbz",
       "tutorial_url": "",
       "icon": "",
-      "size": 2080036,
+      "size": 2077158,
       "price": 79000,
       "gated": true
     }
