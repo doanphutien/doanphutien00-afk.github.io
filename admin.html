@@ -120,6 +120,17 @@ details pre{margin:0;padding:12px 14px;border-top:1px solid var(--line);max-heig
 .ov.open{opacity:1;pointer-events:auto}
 .modal{width:min(620px,100%);max-height:calc(100vh - 40px);overflow:auto;background:var(--surface);border:1px solid var(--line);border-top:3px solid var(--accent);border-radius:14px;padding:26px;transform:translateY(16px) scale(.98);transition:transform .35s var(--ease);position:relative}
 .ov.open .modal{transform:none}
+.modal.wide{width:min(920px,100%)}
+.modal .drop{display:block;width:100%;box-sizing:border-box}
+#upf{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+#upf>*{grid-column:1/-1}
+#upf>.grid2{display:contents}
+#upf>.f{grid-column:auto}
+#upf>.f:has(textarea),#upf>.f:has(#u_dvi),#upf>.f:has(#u_den){grid-column:1/-1}
+.modal.cols{display:grid;grid-template-columns:1fr 1fr;gap:0 18px;align-items:start}
+.modal.cols>*{grid-column:1/-1}.modal.cols>.f{grid-column:auto}.modal.cols>.f:has(textarea){grid-column:1/-1}
+.autoweb{display:flex;align-items:center;gap:12px;padding:12px 14px;margin:14px 0 0;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+.autoweb small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 .modal h3{margin:0 0 4px;font-size:20px}
 .x{position:absolute;right:12px;top:10px;width:32px;height:32px;border:0;background:none;border-radius:50%;cursor:pointer;font-size:20px;color:var(--muted)}
 .x:hover{background:var(--surface-2)}
@@ -551,17 +562,52 @@ async function viewPlugins() {
   $("#main").innerHTML = `<div class="view"><div class="bar" style="justify-content:space-between"><div><h1>Plugin</h1><p class="sub" style="margin:0">Đăng bản mới, thêm plugin, gỡ khỏi trang web & PT Hub.</p></div>
     <button class="btn pri" id="addBtn"><svg class="i"><use href="#i-plus"/></svg>Thêm plugin mới</button></div>
     ${!token() ? `<div class="msgbox info">Chưa kết nối GitHub – bạn vẫn xem được danh sách, nhưng cần <a href="#github" data-go="github">kết nối GitHub</a> để đăng / gỡ.</div>` : ""}
+    <div class="autoweb"><button class="sw" role="switch" id="autoWeb" aria-checked="true"></button><div><b id="autoWebT">Tự động đăng bản mới lên trang web</b><small id="autoWebS"></small></div></div>
     <div id="pl" style="margin-top:14px"><div class="spin"></div></div></div>`;
   $("#addBtn").onclick = () => openUpload(null);
   document.querySelector("[data-go]")?.addEventListener("click", e => { e.preventDefault(); go("github"); });
   try { await loadCatalog(); } catch (e) { $("#pl").innerHTML = `<div class="msgbox err">${esc(e.message)}</div>`; return; }
+  renderPlugins(); paintAutoWeb();
+  $("#autoWeb").onclick = async () => {
+    if (needToken()) return;
+    const on = autoWebOn(); $("#autoWeb").disabled = true;
+    try { await loadCatalog(); S.site.site = S.site.site || {}; S.site.site.auto_web = !on;
+      await commitFiles([{ path: "plugins.json", text: jsonText(S.site) }], `${!on ? "Bật" : "Tắt"} tự động đăng bản mới lên web (trang quản trị)`);
+      toast(!on ? "Đã bật: bản mới tự lên web" : "Đã tắt: chỉ đăng lên web thủ công"); } catch (e) { toast(e.message); }
+    $("#autoWeb").disabled = false; paintAutoWeb(); renderPlugins();
+  };
+}
+const autoWebOn = () => S.site?.site?.auto_web !== false;
+function paintAutoWeb() {
+  const b = $("#autoWeb"); if (!b) return; const on = autoWebOn();
+  b.setAttribute("aria-checked", on);
+  $("#autoWebS").textContent = on ? "Đăng bản mới xong là trang web hiện ngay phiên bản đó." : "Bản mới chỉ vào PT Hub; trang web giữ phiên bản cũ cho tới khi bạn bấm “Đăng lên web” ở từng plugin.";
+}
+async function publishWeb(id) {
+  if (needToken()) return;
+  try { await loadCatalog(); const c = S.cat.plugins.find(x => x.id === id), s = S.site.plugins.find(x => x.id === id);
+    if (!c || !s) throw new Error("Không tìm thấy plugin");
+    Object.assign(s, { version: c.version, date: new Date().toISOString().replace(/\.\d+Z$/, "Z"), size: c.size, download: `pt-hub/goi/${c.file}`, notes: c.notes });
+    await commitFiles([{ path: "plugins.json", text: jsonText(S.site) }], `Đăng ${c.name} ${c.version} lên web (trang quản trị)`);
+    toast(`Đã đăng v${c.version} lên web – cập nhật sau khoảng 1 phút`); } catch (e) { toast(e.message); }
   renderPlugins();
+}
+// Dịch tự động Việt → Anh khi để trống ô tiếng Anh
+async function autoEn(t) {
+  t = (t || "").trim(); if (!t) return "";
+  try {
+    const parts = t.match(/[^.;!?\n]+[.;!?]?\s*/g) || [t], chunks = []; let cur = "";
+    for (const p of parts) { if ((cur + p).length > 400) { if (cur) chunks.push(cur); cur = p; } else cur += p; } if (cur) chunks.push(cur);
+    const out = [];
+    for (const q of chunks) { const r = await fetch("https://api.mymemory.translated.net/get?langpair=vi|en&q=" + encodeURIComponent(q.trim())); const j = await r.json(); const x = j?.responseData?.translatedText; if (!x || j.responseStatus != 200) throw 0; out.push(x); }
+    return out.join(" ");
+  } catch (e) { return t; }
 }
 function plist() {
   const ids = [...new Set([...S.cat.plugins.map(p => p.id), ...S.site.plugins.map(p => p.id)])];
   return ids.map(id => {
     const c = S.cat.plugins.find(p => p.id === id) || {}, s = S.site.plugins.find(p => p.id === id) || {};
-    return { id, name: c.name || s.name || id, version: c.version || s.version || "", date: c.date || (s.date || "").slice(0, 10), size: c.size || s.size, icon: s.icon || "", hidden: !!(s.hidden || c.hidden), file: c.file, paid: (c.type || s.type) === "paid", price: Number(c.price ?? s.price ?? 0), video: s.video || "", features: s.features || [], gated: !!c.gated };
+    return { id, name: c.name || s.name || id, version: c.version || s.version || "", date: c.date || (s.date || "").slice(0, 10), size: c.size || s.size, icon: s.icon || "", hidden: !!(s.hidden || c.hidden), file: c.file, paid: (c.type || s.type) === "paid", price: Number(c.price ?? s.price ?? 0), video: s.video || "", features: s.features || [], gated: !!c.gated, webVer: s.version || "" };
   });
 }
 function renderPlugins() {
@@ -569,21 +615,21 @@ function renderPlugins() {
     ${plist().map(p => `<div class="row ${p.hidden ? "off" : ""}">
       <div class="pic">${p.icon ? `<img src="${esc(p.icon)}" alt="">` : esc(p.name.slice(0, 2).toUpperCase())}</div>
       <div><b>${esc(p.name)}</b><small>${esc(p.id)}${p.paid ? ` · bản quyền ${money(p.price)}` : " · miễn phí"}</small></div>
-      <div>${p.version ? "v" + esc(p.version) : "–"}<br><small>${fmtSize(p.size)}</small></div>
+      <div>${p.version ? "v" + esc(p.version) : "–"}<br><small>${p.webVer && p.webVer !== p.version ? `Web: v${esc(p.webVer)}` : fmtSize(p.size)}</small></div>
       <div>${esc(p.date || "–")}</div>
       <div class="swl"><button class="sw" role="switch" aria-checked="${!p.hidden}" data-vis="${esc(p.id)}" title="${p.hidden ? "Đang ẩn – bấm để hiện lại" : "Đang hiện – bấm để gỡ khỏi trang"}"></button>${p.hidden ? "Đã gỡ" : "Đang hiện"}</div>
-      <div class="pacts"><button class="btn sm" data-up="${esc(p.id)}"><svg class="i"><use href="#i-up"/></svg>Đăng bản mới</button><button class="btn sm" data-edit="${esc(p.id)}" title="Tên, ảnh, giá, miễn phí/bản quyền, video"><svg class="i"><use href="#i-img"/></svg>Thông tin</button>${p.id === "pt_hub" ? "" : `<button class="btn sm dan" data-del="${esc(p.id)}" title="Xoá hẳn plugin"><svg class="i"><use href="#i-del"/></svg>Xoá</button>`}</div>
+      <div class="pacts">${p.webVer && p.version && p.webVer !== p.version && cmpVer(p.version, p.webVer) > 0 ? `<button class="btn sm pri" data-web="${esc(p.id)}" title="Đưa v${esc(p.version)} lên trang web">Đăng lên web</button>` : ""}<button class="btn sm" data-up="${esc(p.id)}"><svg class="i"><use href="#i-up"/></svg>Đăng bản mới</button><button class="btn sm" data-edit="${esc(p.id)}" title="Tên, ảnh, giá, miễn phí/bản quyền, video"><svg class="i"><use href="#i-img"/></svg>Thông tin</button>${p.id === "pt_hub" ? "" : `<button class="btn sm dan" data-del="${esc(p.id)}" title="Xoá hẳn plugin"><svg class="i"><use href="#i-del"/></svg>Xoá</button>`}</div>
     </div>`).join("")}</div>`;
   document.querySelectorAll("[data-edit]").forEach(b => b.onclick = () => openEdit(b.dataset.edit));
   document.querySelectorAll("[data-del]").forEach(b => b.onclick = () => openDelete(b.dataset.del));
+  document.querySelectorAll("[data-web]").forEach(b => b.onclick = () => publishWeb(b.dataset.web));
   document.querySelectorAll("[data-up]").forEach(b => b.onclick = () => openUpload(b.dataset.up));
   document.querySelectorAll("[data-vis]").forEach(b => b.onclick = () => openToggle(b.dataset.vis));
 }
 
 /* ---------- modal ---------- */
-function modal(html) { $("#modal").innerHTML = `<button class="x" data-x>×</button>` + html; $("#ov").classList.add("open"); $("#modal [data-x]").onclick = closeModal; }
+function modal(html, cls) { $("#modal").className = "modal" + (cls ? " " + cls : ""); $("#modal").innerHTML = `<button class="x" data-x>×</button>` + html; $("#ov").classList.add("open"); $("#modal [data-x]").onclick = closeModal; }
 function closeModal() { if (S.busy) return; $("#ov").classList.remove("open"); }
-$("#ov").addEventListener("click", e => { if (e.target.id === "ov") closeModal(); });
 document.addEventListener("keydown", e => { if (e.key === "Escape") { closeModal(); $("#lb").classList.remove("open"); } });
 const needToken = () => { if (token()) return false; modal(`<h3>Cần kết nối GitHub</h3><p class="sub">Để đăng hoặc gỡ plugin, hãy kết nối GitHub trước.</p><button class="btn pri" id="gg">Kết nối GitHub</button>`); $("#gg").onclick = () => { closeModal(); go("github"); }; return true; };
 
@@ -692,9 +738,9 @@ function openEdit(id) {
     <div class="grid2"><div class="f"><label>Tên hiển thị</label><input id="e_name" value="${esc(p.name)}" required></div>
     <div class="f"><label>Tên tiếng Anh – tuỳ chọn</label><input id="e_en" value="${esc(s0.name_en && s0.name_en !== s0.name ? s0.name_en : "")}" placeholder="để trống = giống tên hiển thị"></div></div>
     <div class="f"><label>Mô tả công dụng (hiện ở thẻ plugin ngoài trang chủ)</label><textarea id="e_dvi" rows="3">${esc(s0.description || "")}</textarea></div>
-    <div class="f"><label>Mô tả tiếng Anh – tuỳ chọn</label><textarea id="e_den" rows="3" placeholder="để trống = dùng mô tả tiếng Việt">${esc(s0.description_en && s0.description_en !== s0.description ? s0.description_en : "")}</textarea></div>
+    <div class="f"><label>Mô tả tiếng Anh – để trống sẽ tự dịch</label><textarea id="e_den" rows="3" placeholder="để trống = tự động dịch từ tiếng Việt">${esc(s0.description_en && s0.description_en !== s0.description ? s0.description_en : "")}</textarea></div>
     ${infoFields(p)}${!p.paid && !p.gated ? `<div class="msgbox info" style="margin:0 0 12px">Nếu bật bản quyền cho plugin đang miễn phí, hãy <b>Đăng bản mới</b> (tăng số phiên bản) để trang quản trị tự gắn khoá bản quyền vào gói.</div>` : ""}
-    <div class="bar"><button class="btn pri" id="eSave">Lưu</button><button class="btn" data-c>Huỷ</button></div><div id="eMsg"></div>`);
+    <div class="bar"><button class="btn pri" id="eSave">Lưu</button><button class="btn" data-c>Huỷ</button></div><div id="eMsg"></div>`, "wide cols");
   $("#modal [data-c]").onclick = closeModal;
   const ic = iconPicker($("#icBox"), p.icon); bindInfo();
   $("#eSave").onclick = async () => {
@@ -707,7 +753,7 @@ function openEdit(id) {
       const icf = iconFiles(id, ic, s?.icon);
       if (c) c.name = name;
       if (s) { s.name = name; s.name_en = $("#e_en").value.trim() || name; if (icf.path) s.icon = icf.path; }
-      const dvi = $("#e_dvi").value.trim(), den = $("#e_den").value.trim() || dvi;
+      const dvi = $("#e_dvi").value.trim(); let den = $("#e_den").value.trim(); if (!den && dvi) { $("#eMsg").innerHTML = `<div class="msgbox info">Đang dịch mô tả sang tiếng Anh…</div>`; den = await autoEn(dvi); }
       if (dvi) {
         if (s) { s.description = dvi; s.description_en = den; }
         if (c) { c.description_vi = dvi; c.description_en = den; if ("description" in c) c.description = dvi; }
@@ -804,12 +850,12 @@ function openUpload(id) {
       <div id="u_ic"></div>
       ${isNew ? `
         <div class="f"><label>Mô tả (tiếng Việt)</label><input id="u_dvi" required></div>
-        <div class="f"><label>Mô tả (tiếng Anh) – tuỳ chọn</label><input id="u_den"></div>
+        <div class="f"><label>Mô tả (tiếng Anh) – để trống sẽ tự dịch</label><input id="u_den"></div>
         ${infoFields({ paid: false, price: 0 })}` : ""}
       ${p?.paid ? `<div class="msgbox info" style="margin:0 0 12px">🔒 Plugin có bản quyền – nếu gói chưa có khoá bản quyền, trang quản trị sẽ tự gắn trước khi phát hành.</div>` : ""}
       <div class="f"><label>Ghi chú thay đổi (mỗi dòng bắt đầu bằng "- ")</label><textarea id="u_notes" required placeholder="- Thêm tính năng …&#10;- Sửa lỗi …"></textarea></div>
       <div class="bar"><button class="btn pri" id="pub" disabled><svg class="i"><use href="#i-up"/></svg>Phát hành</button><button class="btn" type="button" data-c>Huỷ</button></div>
-    </form><ul class="steps" id="steps"></ul><div id="upMsg"></div>`);
+    </form><ul class="steps" id="steps"></ul><div id="upMsg"></div>`, "wide");
   $("#modal [data-c]").onclick = closeModal;
   const ic = iconPicker($("#u_ic"), p?.icon || ""); if (isNew) bindInfo();
   let relVers = null; // các phiên bản đã có Release trên GitHub
@@ -872,7 +918,9 @@ function openUpload(id) {
       // trang web
       let s = S.site.plugins.find(x => x.id === pid);
       if (!s) { s = { id: pid, name: c.name, category: $("#u_cat").value, description: c.description_vi, icon: "", name_en: c.name, description_en: c.description_en || c.description_vi }; S.site.plugins.push(s); }
-      Object.assign(s, { name: uname, name_en: ($("#u_en")?.value.trim()) || (isNew ? s.name_en : uname), download: `pt-hub/goi/${fname}`, version: ver, date: iso, size, notes });
+      const toWeb = isNew || autoWebOn();
+      if (toWeb) Object.assign(s, { name: uname, name_en: ($("#u_en")?.value.trim()) || (isNew ? s.name_en : uname), download: `pt-hub/goi/${fname}`, version: ver, date: iso, size, notes });
+      if (isNew) { const dv = $("#u_dvi").value.trim(), de = $("#u_den").value.trim(); s.description_en = de || await autoEn(dv); c.description_en = s.description_en; }
       if (icf.path) { s.icon = icf.path; }
       let vf = [];
       if (isNew) vf = await applyInfo(pid, c, s, info2); else if (paidNow) c.gated = true;
@@ -881,7 +929,7 @@ function openUpload(id) {
       document.querySelectorAll("#steps li").forEach(li => li.className = "ok");
       const warn = isNew ? await syncProduct(pid, uname, info2) : "";
       S.busy = false;
-      $("#upMsg").innerHTML = `<div class="msgbox ok"><b>Đã phát hành ${esc(c.name)} v${esc(ver)}.</b>${gated ? "<br>🔒 Đã tự gắn khoá bản quyền vào gói." : ""}${warn ? `<br>${esc(warn)}` : ""}<br>GitHub đang tự tạo bản phát hành (khoảng 1 phút) – sau đó trang web và PT Hub của người dùng sẽ nhận bản mới.
+      $("#upMsg").innerHTML = `<div class="msgbox ok"><b>Đã phát hành ${esc(c.name)} v${esc(ver)}.</b>${gated ? "<br>🔒 Đã tự gắn khoá bản quyền vào gói." : ""}${warn ? `<br>${esc(warn)}` : ""}<br>${!toWeb ? "<br>⏸ Đang TẮT tự đăng lên web: bản này mới vào PT Hub – bấm “Đăng lên web” ở danh sách khi muốn hiện trên trang." : ""}<br>GitHub đang tự tạo bản phát hành (khoảng 1 phút) – sau đó trang web và PT Hub của người dùng sẽ nhận bản mới.
         <br><a href="https://github.com/${OWNER}/${REPO}/actions" target="_blank" rel="noopener">Xem tiến trình ↗</a></div>`;
       $("#upf").style.display = "none"; $("#drop").style.display = "none";
       renderPlugins();
