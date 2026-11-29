@@ -10,7 +10,7 @@ require 'digest'
 require 'openssl'
 
 module PTLicense
-  GATE_VERSION = 3 unless defined?(GATE_VERSION)
+  GATE_VERSION = 4 unless defined?(GATE_VERSION)
   unless defined?(PUBLIC_KEY)
     PUBLIC_KEY = <<~PEM.freeze
       -----BEGIN PUBLIC KEY-----
