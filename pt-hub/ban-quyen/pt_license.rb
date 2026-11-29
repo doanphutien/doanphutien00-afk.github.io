@@ -208,7 +208,8 @@ module PTLicenseCmdLock
     prod = PTLicense.respond_to?(:locking) ? PTLicense.locking : nil
     if prod && blk
       orig = blk
-      blk = proc do |*a|
+      # Lưu ý: không dùng `proc` – UI::Command có phương thức `proc` riêng (SketchUp 2025: TypeError reference to deleted Command)
+      blk = Proc.new do |*a|
         if PTLicense.allowed?(prod)
           orig.call(*a)
         else
