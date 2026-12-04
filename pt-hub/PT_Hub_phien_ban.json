@@ -1,6 +1,6 @@
 {
   "source": "Máy chủ PT · doanphutien00-afk.github.io",
-  "updated": "2026-12-04 12:03:57",
+  "updated": "2026-12-04 12:32:39",
   "plugins": [
     {
       "id": "mai_viet",
@@ -109,11 +109,11 @@
     {
       "id": "pt_wallpanel",
       "name": "Pt Wallpanel",
-      "version": "1.8.0",
+      "version": "1.9.0",
       "date": "2026-12-04",
-      "file": "pt_wallpanel-1.8.0.rbz",
+      "file": "pt_wallpanel-1.9.0.rbz",
       "page": "",
-      "notes": "- Thêm 5 mẫu nan: sóng tròn bản rộng, rãnh bán nguyệt nhỏ, sóng tròn kép, Venezia, gờ vuông lệch nhịp (thư viện 21 mẫu)",
+      "notes": "- Mặt cong dạng vòm / tường uốn sang trần: nan chạy liền mạch theo đường cong, không còn gãy khúc từng mặt (Đứng = theo đường cong, Ngang = thẳng dọc trục)",
       "loader_file": "pt_wallpanel.rb",
       "folder": "pt_wallpanel",
       "description_vi": "Tạo vách ốp nan 1 click với 21 mẫu module.",
@@ -122,11 +122,11 @@
       "max_sketchup_version": 2027,
       "requires_restart": true,
       "type": "paid",
-      "sha256": "0c2b6862399a8e52a856361f875b6c7c0e809687825a85cf6f7a29e53b81a981",
-      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_wallpanel-1.8.0.rbz",
+      "sha256": "3ccd1d46b77c2b1079f5e76eb9998d7765f97424f14a52eb9f11619d11091333",
+      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_wallpanel-1.9.0.rbz",
       "tutorial_url": "",
       "icon": "",
-      "size": 230073,
+      "size": 231160,
       "price": 79000,
       "gated": true
     },
