@@ -1,6 +1,6 @@
 {
   "source": "Máy chủ PT · doanphutien00-afk.github.io",
-  "updated": "2026-12-07 13:39:45",
+  "updated": "2026-12-07 13:40:55",
   "plugins": [
     {
       "id": "mai_viet",
@@ -133,11 +133,11 @@
     {
       "id": "pt_cabinet",
       "name": "PT Cabinet",
-      "version": "2.7.5",
-      "date": "2026-11-29",
-      "file": "pt_cabinet-2.7.5.rbz",
+      "version": "2.8.4",
+      "date": "2026-12-07",
+      "file": "pt_cabinet-2.8.4.rbz",
       "page": "",
-      "notes": "-tạo tủ nhanh\n-công cụ dựng tủ\n-công cụ phục vụ dựng hình",
+      "notes": "Bo cạnh ở mặt có lỗ\n\nDải bo chạy dọc cạnh. Hai đầu dừng bằng một mặt chặn nằm đúng trên mặt phẳng vách lỗ vuông góc, như ảnh của anh.\nChỗ nghi ngờ thứ nhất: plugin vẽ thêm một đoạn từ góc lỗ xuống điểm bắt đầu bo, đè lên cạnh đứng sẵn có của lỗ. Hai đường chồng nhau dễ làm SketchUp chia mặt sai. Giờ đoạn nào trùng cạnh sẵn có thì plugin không vẽ nữa.\nChỗ nghi ngờ thứ hai: mặt chặn và vách lỗ cùng nằm trên một mặt phẳng nhưng còn đường ngăn ở giữa, trông như lỗi mặt. Giờ đường này được làm mềm nên hai mặt liền thành một.\nAnh bo thử một cạnh lỗ. Nếu vẫn lỗi, anh chụp ảnh kết quả (bật hiện cạnh ẩn càng tốt) để em biết hỏng ở mặt nào.\n\nĐối xứng: CTRL bật/tắt giữ bản gốc\n\nBấm CTRL một lần để bật hoặc tắt \"Giữ bản gốc\", không cần giữ phím. Plugin nhớ trạng thái cho lần sau.\nKhi tắt (mặc định), đối tượng bị lật luôn và bản gốc mất.\nKhi bật, plugin tạo thêm bản đối xứng, con trỏ có dấu cộng.\nBảng HUD có công tắc tương ứng.",
       "loader_file": "pt_cabinet.rb",
       "folder": "pt_cabinet",
       "description_vi": "tạo mẫu tủ nhanh",
@@ -146,11 +146,11 @@
       "max_sketchup_version": 2027,
       "requires_restart": true,
       "type": "paid",
-      "sha256": "e667f75c0df6fd696a8244bad1948fea210d6db48c2fb79d1e778c38a96430f3",
-      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_cabinet-2.7.5.rbz",
+      "sha256": "1d395c9a54037eb2d2c739584ff0302ef77d6aa006b9ea58201b1dabee1ee3c6",
+      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_cabinet-2.8.4.rbz",
       "tutorial_url": "",
       "icon": "",
-      "size": 2143014,
+      "size": 2167845,
       "price": 79000,
       "gated": true
     },
