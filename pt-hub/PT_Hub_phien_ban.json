@@ -1,6 +1,6 @@
 {
   "source": "Máy chủ PT · doanphutien00-afk.github.io",
-  "updated": "2026-12-07 13:40:55",
+  "updated": "2026-12-07 13:44:03",
   "plugins": [
     {
       "id": "mai_viet",
@@ -11,11 +11,11 @@
         "pt_smartroof",
         "Mai Viet"
       ],
-      "version": "3.0.5",
-      "date": "2026-11-21",
-      "file": "mai_viet-3.0.5.rbz",
+      "version": "3.0.9",
+      "date": "2026-12-07",
+      "file": "mai_viet-3.0.9.rbz",
       "page": "PT_SmartRoof_v3.0_cap_nhat.md",
-      "notes": "- Có bản quyền: dùng thử 3 ngày, mua tại ptplugin.pages.dev/mua.html\n- Mỗi bản quyền dùng trên 2 máy, nhận mọi bản cập nhật về sau\n- Kích hoạt / chuyển máy ngay trong PT Hub (đăng nhập Google đã mua)",
+      "notes": "Thanh bên trái có logo, tên PT SMARTROOF và phiên bản ở trên cùng. Tab xếp thành hàng gồm icon và tên. Tab đang mở có nền cam nhạt, viền cam và chữ cam.\nĐầu trang hiện icon kèm tên tab đang mở. Nút chọn tiếng Việt/Anh và nút sáng/tối nằm bên phải.\nMỗi mục là một khung bo cong riêng, tiêu đề mục viết hoa màu xám.\nFont mới dùng Be Vietnam Pro nếu máy anh có cài, không thì dùng Segoe UI. Nút chính màu cam sáng như mẫu.\nChân trang có dòng \"PT Plugin System — đồng bộ giao diện cho toàn bộ plugin PT\".\nCửa sổ hẹp thì thanh bên chỉ còn icon.\nNội dung các tab giữ nguyên như plugin gốc.",
       "loader_file": "mai_viet.rb",
       "folder": "mai_viet",
       "description_vi": "Dựng mái, ngói, nóc, rìa và khung mái.",
@@ -24,11 +24,11 @@
       "max_sketchup_version": 2027,
       "requires_restart": true,
       "type": "paid",
-      "sha256": "5b3df135929539cb5c1a8595932a43c6a272b0e200687ff51e98566fb1396314",
-      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/mai_viet-3.0.5.rbz",
+      "sha256": "43ff072f5c9422e157d324141c423662a221026cd0d2fdc84f76213d2f5f35ea",
+      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/mai_viet-3.0.9.rbz",
       "tutorial_url": "",
       "icon": "icons/roof.svg",
-      "size": 28464033,
+      "size": 28484131,
       "price": 129000,
       "gated": true
     },
