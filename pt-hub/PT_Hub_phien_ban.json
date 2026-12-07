@@ -1,6 +1,6 @@
 {
   "source": "Máy chủ PT · doanphutien00-afk.github.io",
-  "updated": "2026-12-07 13:44:03",
+  "updated": "2026-12-07 13:47:55",
   "plugins": [
     {
       "id": "mai_viet",
@@ -85,11 +85,11 @@
     {
       "id": "pt_moulding",
       "name": "PT Moulding",
-      "version": "1.2.3",
-      "date": "2026-11-27",
-      "file": "pt_moulding-1.2.3.rbz",
+      "version": "1.2.8",
+      "date": "2026-12-07",
+      "file": "pt_moulding-1.2.8.rbz",
       "page": "",
-      "notes": "Theo sàn: chọn mặt sàn hoặc trần, phào chạy quanh cả phòng và quanh cột. Bấm vào cạnh nào thì cạnh đó được bỏ (chỗ cửa đi).\nTheo viền: chọn mặt tường, phào chạy quanh ô cửa và tự bỏ cạnh sát sàn.\nTheo đường: chọn cạnh hoặc đường cong có sẵn.\nVẽ đường: bấm từng điểm, có thể gõ số để nhập chiều dài.\nVẽ được đường cong, gấp khúc, uốn lượn, mặt cong, và cả đường dốc/xoắn kiểu tay vịn cầu thang. Các góc được cắt chéo kín khít.\n\nChỉnh phào sau khi vẽ\n\nVẽ xong, đoạn phào được chọn sẵn để chỉnh. Đổi mẫu, cao/dày, đổi phía, lật, xoay, điểm gốc hay vật liệu thì mô hình cập nhật ngay. Undo/Redo hoạt động bình thường.\nVật liệu có 3 kiểu như trong ảnh: Không dùng map / Tự chọn map / Đồng bộ với sàn.\n\nThư viện riêng và thống kê\n\nThư viện riêng: thêm mẫu từ một mặt cắt anh tự vẽ hoặc từ một thanh phào 3D; lưu, đổi tên, xoá. Xuất/nhập file .ptphao để chia sẻ hoặc sao lưu, và xuất mặt cắt ra DXF.\nThống kê: tổng mét dài, số thanh cần mua (tính cả cách cắt và hao hụt) và thành tiền theo đơn giá anh nhập. Xuất được PDF, Excel, PNG.",
+      "notes": "Đoạn đi đúng trục X, Y hoặc Z: cả hai cạnh mặt cắt nằm theo trục, nên đoạn đứng không còn bị xoay chéo. Mình thử 80 đường gấp khúc chỉ đi theo trục: phào kín, không xoắn, và ở các góc mặt cắt vẫn đủ hình.\nĐoạn nằm ngang nhưng chéo trên mặt bằng: cạnh bên của phào luôn thẳng đứng.\nĐoạn chéo cả 3 chiều: phào vẫn trượt liền mạch như bản trước.",
       "loader_file": "pt_moulding.rb",
       "folder": "pt_moulding",
       "description_vi": "tạo phào chỉ trần,tường,sàn",
@@ -98,11 +98,11 @@
       "max_sketchup_version": 2027,
       "requires_restart": true,
       "type": "paid",
-      "sha256": "138c0ac69440c45c4afd2604531599d3f19036b8f100bd4ab95c49a17c9d4e78",
-      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_moulding-1.2.3.rbz",
+      "sha256": "1fafd4d38a6c96cb6092b744e3f6ae6d33ca9b869c472bfa22759c4123502c6e",
+      "download_url": "https://doanphutien00-afk.github.io/pt-hub/goi/pt_moulding-1.2.8.rbz",
       "tutorial_url": "",
       "icon": "",
-      "size": 505996,
+      "size": 531744,
       "price": 79000,
       "gated": true
     },
